@@ -3,210 +3,120 @@ Problem 2: Dictionary Operations and Nested Structures
 Practice working with Python dictionaries - creating, accessing, modifying, and nesting them.
 """
 
+import string
+
+# ============================================================
+# 1️⃣ CREATE STUDENT RECORD
+# ============================================================
 
 def create_student_record(name, age, major, gpa):
-    """
-    Create a student record as a dictionary.
+    """Create a student record as a dictionary."""
+    return {"name": name, "age": age, "major": major, "gpa": gpa}
 
-    Args:
-        name (str): Student name
-        age (int): Student age
-        major (str): Student major
-        gpa (float): Student GPA
 
-    Returns:
-        dict: Student record with keys 'name', 'age', 'major', 'gpa'
-
-    Example:
-        >>> create_student_record("Alice", 20, "Computer Science", 3.8)
-        {'name': 'Alice', 'age': 20, 'major': 'Computer Science', 'gpa': 3.8}
-    """
-    # TODO: Implement this function
-    # Return a dictionary with the provided information
-    pass
-
+# ============================================================
+# 2️⃣ GET VALUE SAFELY
+# ============================================================
 
 def get_value_safely(dictionary, key, default=None):
-    """
-    Get a value from a dictionary safely, returning default if key doesn't exist.
+    """Get a value from a dictionary safely, returning default if key doesn't exist."""
+    return dictionary.get(key, default)
 
-    Args:
-        dictionary (dict): The dictionary to search
-        key: The key to look for
-        default: Value to return if key not found
 
-    Returns:
-        The value if key exists, otherwise default
-
-    Example:
-        >>> d = {'a': 1, 'b': 2}
-        >>> get_value_safely(d, 'a')
-        1
-        >>> get_value_safely(d, 'c', 'Not found')
-        'Not found'
-    """
-    # TODO: Implement this function
-    # Hint: Use the .get() method or check if key in dictionary
-    pass
-
+# ============================================================
+# 3️⃣ MERGE DICTIONARIES
+# ============================================================
 
 def merge_dictionaries(dict1, dict2):
-    """
-    Merge two dictionaries. If keys conflict, dict2's values take precedence.
+    """Merge two dictionaries. If keys conflict, dict2's values take precedence."""
+    merged = dict1.copy()
+    merged.update(dict2)
+    return merged
 
-    Args:
-        dict1 (dict): First dictionary
-        dict2 (dict): Second dictionary
 
-    Returns:
-        dict: Merged dictionary
-
-    Example:
-        >>> merge_dictionaries({'a': 1, 'b': 2}, {'b': 3, 'c': 4})
-        {'a': 1, 'b': 3, 'c': 4}
-    """
-    # TODO: Implement this function
-    # Create a new dictionary with items from both
-    pass
-
+# ============================================================
+# 4️⃣ COUNT WORD FREQUENCY
+# ============================================================
 
 def count_word_frequency(text):
-    """
-    Count the frequency of each word in a text string.
-    Convert to lowercase and ignore punctuation.
+    """Count the frequency of each word in a text string."""
+    text = text.lower()
+    for p in string.punctuation:
+        text = text.replace(p, "")
+    words = text.split()
+    freq = {}
+    for w in words:
+        freq[w] = freq.get(w, 0) + 1
+    return freq
 
-    Args:
-        text (str): Input text
 
-    Returns:
-        dict: Dictionary mapping each word to its frequency
-
-    Example:
-        >>> count_word_frequency("hello world hello")
-        {'hello': 2, 'world': 1}
-    """
-    # TODO: Implement this function
-    # Steps:
-    # 1. Convert text to lowercase
-    # 2. Remove punctuation (you can use .replace() or import string)
-    # 3. Split into words
-    # 4. Count each word's frequency
-    pass
-
+# ============================================================
+# 5️⃣ INVERT DICTIONARY
+# ============================================================
 
 def invert_dictionary(dictionary):
-    """
-    Invert a dictionary (swap keys and values).
-    Assume all values are unique.
+    """Invert a dictionary (swap keys and values)."""
+    return {v: k for k, v in dictionary.items()}
 
-    Args:
-        dictionary (dict): Dictionary to invert
 
-    Returns:
-        dict: Inverted dictionary
-
-    Example:
-        >>> invert_dictionary({'a': 1, 'b': 2, 'c': 3})
-        {1: 'a', 2: 'b', 3: 'c'}
-    """
-    # TODO: Implement this function
-    # Create a new dictionary with values as keys and keys as values
-    pass
-
+# ============================================================
+# 6️⃣ FILTER DICTIONARY
+# ============================================================
 
 def filter_dictionary(dictionary, keys_to_keep):
-    """
-    Create a new dictionary with only the specified keys.
+    """Create a new dictionary with only the specified keys."""
+    return {k: dictionary[k] for k in keys_to_keep if k in dictionary}
 
-    Args:
-        dictionary (dict): Source dictionary
-        keys_to_keep (list): List of keys to keep
 
-    Returns:
-        dict: Filtered dictionary
-
-    Example:
-        >>> filter_dictionary({'a': 1, 'b': 2, 'c': 3, 'd': 4}, ['a', 'c'])
-        {'a': 1, 'c': 3}
-    """
-    # TODO: Implement this function
-    # Loop through keys_to_keep and add them to result if they exist
-    pass
-
+# ============================================================
+# 7️⃣ GROUP BY FIRST LETTER
+# ============================================================
 
 def group_by_first_letter(words):
-    """
-    Group words by their first letter.
+    """Group words by their first letter."""
+    grouped = {}
+    for word in words:
+        if not word:
+            continue
+        first = word[0].lower()
+        grouped.setdefault(first, []).append(word)
+    return grouped
 
-    Args:
-        words (list): List of words
 
-    Returns:
-        dict: Dictionary where keys are first letters, values are lists of words
-
-    Example:
-        >>> group_by_first_letter(['apple', 'banana', 'apricot', 'blueberry'])
-        {'a': ['apple', 'apricot'], 'b': ['banana', 'blueberry']}
-    """
-    # TODO: Implement this function
-    # For each word:
-    #   - Get first letter
-    #   - Add word to the list for that letter
-    # Hint: Use .setdefault() or check if key exists
-    pass
-
+# ============================================================
+# 8️⃣ CALCULATE GRADES AVERAGE
+# ============================================================
 
 def calculate_grades_average(students):
-    """
-    Calculate the average grade for each student.
+    """Calculate the average grade for each student."""
+    averages = {}
+    for name, grades in students.items():
+        if grades:
+            avg = sum(grades) / len(grades)
+            averages[name] = round(avg, 2)
+        else:
+            averages[name] = 0
+    return averages
 
-    Args:
-        students (dict): Dictionary where keys are student names,
-                        values are lists of grades
 
-    Returns:
-        dict: Dictionary where keys are student names,
-              values are average grades (rounded to 2 decimals)
-
-    Example:
-        >>> calculate_grades_average({
-        ...     'Alice': [90, 85, 88],
-        ...     'Bob': [75, 80, 78]
-        ... })
-        {'Alice': 87.67, 'Bob': 77.67}
-    """
-    # TODO: Implement this function
-    # For each student, calculate average of their grades
-    # Hint: sum(grades) / len(grades)
-    pass
-
+# ============================================================
+# 9️⃣ NESTED DICT ACCESS
+# ============================================================
 
 def nested_dict_access(data, keys):
-    """
-    Access a nested dictionary using a list of keys.
-    Return None if any key doesn't exist.
-
-    Args:
-        data (dict): Nested dictionary
-        keys (list): List of keys to traverse
-
-    Returns:
-        Value at the nested location, or None if not found
-
-    Example:
-        >>> data = {'a': {'b': {'c': 123}}}
-        >>> nested_dict_access(data, ['a', 'b', 'c'])
-        123
-        >>> nested_dict_access(data, ['a', 'x'])
-        None
-    """
-    # TODO: Implement this function
-    # Start with data, then traverse using each key
-    # Return None if any key is missing
-    pass
+    """Access a nested dictionary using a list of keys."""
+    current = data
+    for key in keys:
+        if not isinstance(current, dict) or key not in current:
+            return None
+        current = current[key]
+    return current
 
 
-# Test cases
+# ============================================================
+# ✅ TEST CASES
+# ============================================================
+
 if __name__ == "__main__":
     print("Testing Dictionary Operations...")
     print("-" * 50)
